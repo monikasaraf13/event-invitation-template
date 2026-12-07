@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.netlify/
+.env*
+!.env.example
+.data/
+data/
+*.tsbuildinfo
+.DS_Store
