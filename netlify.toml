@@ -1,0 +1,7 @@
+[build]
+  command = "env -u TELEGRAM_BOT_TOKEN -u DATABASE_URL -u SMTP_PASSWORD pnpm run build --webpack"
+  publish = ".next"
+[context.production]
+  command = "pnpm run db:migrate && env -u TELEGRAM_BOT_TOKEN -u DATABASE_URL -u SMTP_PASSWORD pnpm run build --webpack && node scripts/setup-telegram.mjs"
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
